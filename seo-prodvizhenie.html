@@ -123,6 +123,33 @@ tr{padding:18px}td{padding:4px 0}td:first-child,td:nth-child(2){width:auto;font-
 .factors{margin-top:32px}.brief{padding:20px}details p{padding-right:4px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Поисковая строка на первом экране */
+figcaption{width:min(108%,22em);padding:9px 10px 9px 18px;gap:10px;white-space:nowrap}
+.search-symbol{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ice)}
+.search-symbol svg{width:18px}
+.search-query{flex:1}
+.search-pause{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:transparent;color:var(--blue);padding:0}
+.search-pause[hidden]{display:none}
+.search-pause:is(:hover,:focus-visible){background:var(--ice)}
+.search-pause:before{content:"";width:4px;height:12px;border-inline:3px solid}
+.paused .search-pause:before{width:0;height:0;border:7px solid transparent;border-left:10px solid;margin-right:-10px}
+.typing .search-query:after{content:"";display:inline-block;vertical-align:-.15em;height:1.1em;width:2px;background:var(--blue);margin-left:2px}
+@keyframes search-ring{from{box-shadow:0 0 0 0 #254bda66}to{box-shadow:0 0 0 12px #254bda00}}
+@keyframes search-lens{45%{transform:translate(2px,-2px) scale(1.16)}}
+@keyframes photo-entry{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes search-entry{from{opacity:0;transform:translateX(-20px)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero figure{animation:photo-entry .7s ease-out backwards}
+ figcaption{animation:search-entry .55s .28s ease-out backwards}
+ .found:not(.paused) .search-symbol{animation:search-ring .8s ease-out}
+ .found:not(.paused) svg{animation:search-lens .58s ease-in-out}
+}
+@media(max-width:980px){
+ figcaption{padding:7px 6px 7px 10px;gap:6px;font-size:clamp(12px,3.55vw,14px)}
+ .search-symbol{width:25px;height:25px}
+ .search-symbol svg{width:16px}
+}
+@media(max-width:355px){figcaption{gap:4px;padding-left:7px}}
 </style></head>
 <body><header><div class="wrap"><a href="concept-4-expert-pro.html"><img src="assets/logo.svg" alt="ЗайковПро — главная"></a>
 <nav aria-label="Основное меню"><a href="concept-4-expert-pro.html#path">Подход</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
@@ -133,7 +160,7 @@ tr{padding:18px}td{padding:4px 0}td:first-child,td:nth-child(2){width:auto;font-
 <p class="lead">СЕО для стоматологии, многопрофильных клиник и эстетической медицины. Москва и регионы РФ.</p>
 <button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить продвижение <span aria-hidden="true">↗</span></button></div>
 <figure><img src="assets/hero3.jpg" alt="Сергей Зайков у стойки регистрации клиники" fetchpriority="high">
-<figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>имплантация зубов цена</figcaption></figure>
+<figcaption><span class="search-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></span><span class="search-query" aria-hidden="true">имплантация зубов цена</span><button hidden class="search-pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"></button></figcaption></figure>
 </div></section>
 <div class="wrap stats"><div><b>100+</b> проектов в ТОП-10</div><div><b><i>Более </i>50</b> успешных кейсов</div><div><b><i>Более </i>18</b> лет опыта</div><div><b>150 +</b> довольных клиентов</div></div>
 <div class="toc"><nav class="wrap" aria-label="На странице"><a href="#about">Об услуге</a><a href="#work">Этапы</a><a href="#price">Стоимость</a><a href="#city">Москва и регионы</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav></div>
@@ -234,4 +261,48 @@ document.getElementById('requestCall').onsubmit=e=>{
  fallback.hidden=false;
  location.href='mailto:info@zaykov.pro?subject='+encodeURIComponent('SEO-продвижение клиники')+'&body='+encodeURIComponent(body);
 };
+// Запросы пациентов. Вне экрана таймер останавливается.
+{
+ const banner=document.querySelector('.hero figcaption');
+ const query=banner.querySelector('.search-query');
+ const toggle=banner.querySelector('.search-pause');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const phrases=[query.textContent,'брекеты рядом','стоматолог на Соколе','чистка зубов в Москве'];
+ let index=0, step=0, timer, visible=false, paused=false;
+ function advance(){
+   if(step===phrases[index].length){
+     index=(index+1)%phrases.length;
+     step=0;
+   }
+   query.textContent=phrases[index].slice(0,++step);
+   const done=step===phrases[index].length;
+   banner.classList.toggle('typing',!done);
+   banner.classList.toggle('found',done);
+   timer=setTimeout(advance,done?2900:78);
+ }
+ function syncSearch(){
+   clearTimeout(timer);
+   toggle.hidden=motion.matches;
+   if(motion.matches || paused){
+     query.textContent=phrases[index];
+     step=phrases[index].length;
+     banner.classList.remove('typing','found');
+   }else if(visible && !document.hidden){
+     timer=setTimeout(advance,step===0?870:step===phrases[index].length?1100:78);
+   }
+ }
+ toggle.addEventListener('click',()=>{
+   paused=!paused;
+   banner.classList.toggle('paused',paused);
+   toggle.title=paused?'Продолжить анимацию':'Остановить анимацию';
+   toggle.setAttribute('aria-label',toggle.title);
+   syncSearch();
+ });
+ motion.addEventListener('change',syncSearch);
+ document.addEventListener('visibilitychange',syncSearch);
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   syncSearch();
+ }).observe(banner);
+}
 </script></body></html>
