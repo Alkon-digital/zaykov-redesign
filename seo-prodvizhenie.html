@@ -150,6 +150,12 @@ figcaption{width:min(108%,22em);padding:9px 10px 9px 18px;gap:10px;white-space:n
  .search-symbol svg{width:16px}
 }
 @media(max-width:355px){figcaption{gap:4px;padding-left:7px}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-actions .btn{margin:0;gap:18px;padding:15px 20px;justify-content:center}
+.hero-actions .audit{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px currentColor}
+.hero-actions .audit:hover{background:white}
+@media(min-width:761px) and (max-width:1100px){.hero-actions .btn{font-size:14px;padding:14px 12px;gap:8px}.hero-actions{gap:8px}}
+@media(max-width:900px){.hero-actions{flex-direction:column;max-width:350px;margin-top:22px}}
 </style></head>
 <body><header><div class="wrap"><a href="concept-4-expert-pro.html"><img src="assets/logo.svg" alt="ЗайковПро — главная"></a>
 <nav aria-label="Основное меню"><a href="concept-4-expert-pro.html#path">Подход</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
@@ -158,7 +164,9 @@ figcaption{width:min(108%,22em);padding:9px 10px 9px 18px;gap:10px;white-space:n
 <div><div class="bread"><a href="concept-4-expert-pro.html">Главная</a><span>/</span><a href="concept-4-expert-pro.html#services">Услуги</a><span>/</span>SEO-продвижение</div>
 <h1>Продвижение сайтов <br><em>стоматологических</em> клиник</h1>
 <p class="lead">СЕО для стоматологии, многопрофильных клиник и эстетической медицины. Москва и регионы РФ.</p>
-<button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить продвижение <span aria-hidden="true">↗</span></button></div>
+<div class="hero-actions">
+<button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить продвижение <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn audit" aria-haspopup="dialog" aria-controls="callback">Бесплатный аудит <span aria-hidden="true">↗</span></button></div></div>
 <figure><img src="assets/hero3.jpg" alt="Сергей Зайков у стойки регистрации клиники" fetchpriority="high">
 <figcaption><span class="search-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></span><span class="search-query" aria-hidden="true">имплантация зубов цена</span><button hidden class="search-pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"></button></figcaption></figure>
 </div></section>
@@ -239,7 +247,12 @@ window.addEventListener('scroll',highlight,{passive:true});highlight();
 const dialog=document.getElementById('callback');
 const fullName=document.getElementById('fullName'),phone=document.getElementById('phone');
 const fallback=document.getElementById('fallback');
-document.querySelectorAll('[aria-controls="callback"]').forEach(button=>button.onclick=()=>dialog.showModal());
+let auditRequested=false;
+document.querySelectorAll('[aria-controls="callback"]').forEach(button=>button.onclick=()=>{
+ auditRequested=button.classList.contains('audit');
+ document.getElementById('callbackTitle').textContent=auditRequested?'Бесплатный аудит':'Обратный звонок';
+ dialog.showModal();
+});
 document.getElementById('closeForm').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{
  if(e.target!==dialog)return;
@@ -257,9 +270,9 @@ document.getElementById('requestCall').onsubmit=e=>{
  if(!/^\+?[\d\s().-]+$/.test(tel)||!/^\d{10,15}$/.test(tel.replace(/\D/g,''))){
   phone.setCustomValidity('Введите номер телефона от 10 до 15 цифр.');phone.reportValidity();return;
  }
- const body='Сергей, здравствуйте! Прошу перезвонить мне для обсуждения SEO-продвижения клиники.\r\n\r\nФИО: '+name+'\r\nТелефон: '+tel;
+ const body='Сергей, здравствуйте! '+(auditRequested?'Хочу получить бесплатный SEO-аудит сайта клиники.':'Прошу перезвонить мне для обсуждения SEO-продвижения клиники.')+'\r\n\r\nФИО: '+name+'\r\nТелефон: '+tel;
  fallback.hidden=false;
- location.href='mailto:info@zaykov.pro?subject='+encodeURIComponent('SEO-продвижение клиники')+'&body='+encodeURIComponent(body);
+ location.href='mailto:info@zaykov.pro?subject='+encodeURIComponent(auditRequested?'Бесплатный SEO-аудит':'SEO-продвижение клиники')+'&body='+encodeURIComponent(body);
 };
 // Запросы пациентов. Вне экрана таймер останавливается.
 {
