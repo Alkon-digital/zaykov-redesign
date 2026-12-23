@@ -4,15 +4,140 @@
 <title>Цены на услуги — ЗайковПро</title>
 <meta name="description" content="Верное комбинирование рекламных каналов и инструментов приводит к победе"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="expert-pages.css"><script defer src="expert-pages.js"></script>
+<style>
+.catalog{background:var(--ice);padding:clamp(28px,3vw,48px) 0 64px}
+.price-top,.controls,.controls div,.service{display:flex;align-items:center;gap:14px}
+.price-top,.controls{justify-content:space-between}
+.price-top .btn{margin:0}
+.controls{margin:32px 0 16px}
+.controls div{gap:4px;flex-wrap:wrap}
+.controls button{font-size:15px;background:none;color:var(--ink);padding:10px 16px;border-radius:22px}
+.controls button:hover{background:#dae4fc}
+.controls button[aria-pressed=true]{background:var(--ink);color:white}
+.controls #expand{color:var(--blue);padding-inline:6px;text-decoration:underline;text-underline-offset:4px}
+.rates{background:white;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px #19396b09}
+.cols{display:grid;grid-template-columns:39fr 25fr 29fr 64px;gap:14px;padding:15px 2.4%;align-items:center}
+.labels{font-size:13px;font-weight:bold;color:#566680}
+.labels span:last-child{text-align:center}
+.rate{border-color:#dbe3f1;scroll-margin-top:14px}
+.rate summary{font-size:clamp(18px,1.52vw,22px);font-weight:600;transition:background .18s}
+.rate summary:hover,.rate[open] summary{background:#f6f9ff}
+.rate summary:after{justify-self:center;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf3ff;font:24px/1 Arial}
+.rate[open] summary:after,.rate summary:hover:after{background:var(--blue);color:white}
+.service svg{width:44px;height:44px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;padding:10px;border-radius:14px;background:#edf3ff}
+.amount{font-size:clamp(21px,1.8vw,27px);color:var(--blue);letter-spacing:-.045em;white-space:nowrap}
+.terms{font-size:clamp(15px,1.2vw,18px);font-weight:500;letter-spacing:-.02em}
+.note{display:block;color:#54637c;font:400 14px/1.35 Arial;letter-spacing:0;margin-top:3px;white-space:normal}
+.scope{padding:24px 3% 28px;background:#f6f9ff}
+.scope h3{font-size:18px;font-weight:bold;letter-spacing:-.02em;margin:0}
+.work{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.work>div:only-child{grid-column:1/-1}
+.read .work ul{margin:10px 0 0}
+.work>div:only-child ul{columns:3;column-gap:30px}
+.work li{border:0;position:relative;font-size:15px;padding:4px 0 4px 21px;break-inside:avoid}
+.work li:before{content:'✓';position:absolute;left:0;color:var(--blue)}
+.scope a{display:inline-block;margin-top:22px;color:var(--blue);font-weight:bold;font-size:16px}
+.scope a:hover{text-decoration:underline}
+@media(max-width:1100px){
+.catalog .wrap{width:94%}.controls button{padding:10px;font-size:14px}.cols{grid-template-columns:36fr 26fr 30fr 48px;gap:10px}
+.service{gap:9px}.note{font-size:13px}.work{grid-template-columns:1fr 1fr}.work>div:only-child ul{columns:2}
+}
+@media(max-width:880px){
+.controls{flex-wrap:wrap;gap:5px;margin:18px 0 6px}
+.service svg{display:none}.amount{font-size:19px}
+}
+@media(max-width:760px){
+.catalog{padding-bottom:32px}.catalog .wrap{width:91%}.price-top h1{font-size:clamp(38px,9vw,54px)}
+.price-top{flex-wrap:wrap}.price-top .btn{font-size:14px;padding:10px 16px}
+.controls div{display:grid;grid-template-columns:auto auto;width:100%;gap:5px}
+.controls button{background:#fff;font-size:14px;padding:10px 4px}
+.controls #expand{background:none}
+.labels{display:none}.rate:first-of-type{border:none}
+.rates{border-radius:18px}
+.cols{grid-template-columns:1fr 1fr;padding:18px 16px;gap:14px 10px;align-items:start;position:relative}
+.service{grid-column:1/-1;padding-right:38px;letter-spacing:-.04em}
+.service svg{display:block;width:34px;height:34px;padding:7px;border-radius:10px}
+.rate summary:after{position:absolute;top:18px;right:13px;width:30px;height:30px}
+.terms{font-size:15px;line-height:1.3;padding-top:3px}
+.scope{padding:16px}.work{display:block}.work>div+div{margin-top:16px}.work>div:only-child ul{columns:1}
+}
+@media(max-width:380px){.service svg{display:none}.amount{font-size:17px}.terms{font-size:14px}.controls button{font-size:13px}.cols{padding-inline:12px}}
+</style>
 </head><body><header><div class="wrap"><a href="concept-4-expert-pro.html"><img src="assets/logo.svg" alt="ЗайковПро — главная"></a>
 <nav id="site-nav" aria-label="Основное меню"><a href="about.html">Обо мне</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="prays.html" aria-current="page">Цены</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="contacts.html">Контакты</a></nav>
 <a class="tel" href="tel:+79068910749">+7 (906) 891-07-49</a><button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Меню</button></div></header>
 <main class="read">
-<section class="hero"><div class="wrap"><div><div class="bread"><a href="concept-4-expert-pro.html">Главная</a><span>/</span>Цены</div>
-<h1>Цены <em>на услуги</em></h1>
-<p class="lead">Верное комбинирование рекламных каналов и инструментов приводит к победе</p><div class="hero-actions"><button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить бюджет <span aria-hidden="true">↗</span></button><a class="btn audit" href="contacts.html">Контакты <span aria-hidden="true">→</span></a></div></div><img class="profile" src="assets/hero2.jpg" style="aspect-ratio:1.24;object-position:72% center" alt="Сергей Зайков на презентации"></div></section>
-<div class="toc"><nav class="wrap" aria-label="На странице"><a href="#price25">Аудит маркетинга</a><a href="#price62">SEO продвижение</a><a href="#price75">Сайт + SEO</a><a href="#price88">Контекстная реклама</a><a href="#price103">Таргетированная реклама</a><a href="#price118">Сквозная аналитика</a><a href="#price128">Разработка сайта</a></nav></div>
-<section class="wrap pricing"><small>СТОИМОСТЬ УСЛУГ МЕДИЦИНСКОГО МАРКЕТИНГА</small><h2>Порядок и уровень цен</h2><div class="duo" id="price25"><div><h3>Аудит маркетинга</h3><strong>От 50 000 ₽/мес.</strong><a class="inline" href="audit-marketinga-kliniki.html">Подробнее об услуге →</a></div><div><details><summary>Изучаем</summary><ul><li>Позиционирование</li><li>Каналы продвижения</li><li>Бизнес-процессы</li><li>Отстройка от конкурентов</li></ul></details><details><summary>Проверяем</summary><ul><li>Домены</li><li>Работа хостинга</li><li>Регистрация в справочниках</li><li>Принадлежность почт аккаунтам</li></ul></details><details><summary>Анализируем</summary><ul><li>Состояние сайта</li><li>Правильность архитектуры</li><li>Оптимизация под поисковики</li><li>Настройка рекламы</li><li>Качество входящего трафика</li><li>Долю рекламных расходов</li></ul></details><details><summary>Результат</summary><ul><li>Актуальная таблица паролей</li><li>Описание уязвимых мест</li><li>Рекомендации</li></ul></details></div></div><div class="duo" id="price62"><div><h3>SEO продвижение</h3><strong>Для регионов от 150 000 ₽/мес.</strong><strong>Для Москвы и СПб по согласованию</strong><a class="inline" href="seo-prodvizhenie.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Составление семантики</li><li>Кластеризация ядра</li><li>Актуализация структуры сайта</li><li>Внутренняя оптимизация</li><li>Формирование релевантного контента</li><li>Мониторинг позиций</li><li>Технические доработки</li><li>Ведение Я.Метрика, Я.Вебмастер</li></ul></details></div></div><div class="duo" id="price75"><div><h3>Комплекс. Сайт + SEO</h3><strong>Для регионов от 170 000 ₽/мес.</strong><strong>Для Москвы и СПб по согласованию</strong><a class="inline" href="razrabotka-meditsinskih-saytov-pod-klyuch.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Разработка сайта на шаблоне</li><li>Составление семантики</li><li>Кластеризация ядра</li><li>Внутренняя оптимизация</li><li>Формирование релевантного контента</li><li>Мониторинг позиций</li><li>Технические доработки</li><li>Ведение Я.Метрика, Я.Вебмастер</li></ul></details></div></div><div class="duo" id="price88"><div><h3>Контекстная реклама</h3><strong>Сопровождение от 75 000 ₽/мес.</strong><strong>Рекламный бюджет от 150 000 ₽/мес</strong><a class="inline" href="kontekstnaya-reklama.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Разработка концепции продвижения</li><li>Медиапланирование</li><li>Сегментация аудитории</li><li>Настройка кампании</li><li>Создание креативов</li><li>Подключение коллтрекинга</li><li>Тестирование кампании</li><li>Масштабирование лучших результатов</li><li>Отслеживание ключевых метрик</li><li>Корректировка кампании</li></ul></details></div></div><div class="duo" id="price103"><div><h3>Таргетированная реклама</h3><strong>Сопровождение от 55 000 ₽/мес.</strong><strong>Рекламный бюджет от 70 000 ₽/мес.</strong><a class="inline" href="targetirovannaya-reklama.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Разработка концепции продвижения</li><li>Медиапланирование</li><li>Сегментация аудитории</li><li>Настройка кампании</li><li>Создание креативов</li><li>Подключение коллтрекинга</li><li>Тестирование кампании</li><li>Масштабирование лучших результатов</li><li>Отслеживание ключевых метрик</li><li>Корректировка кампании</li></ul></details></div></div><div class="duo" id="price118"><div><h3>Сквозная аналитика</h3><strong>Настройка 155 000 ₽</strong><strong>Сопровождение 25 000 ₽/мес.</strong><a class="inline" href="skvoznaya-analitika-ot-lida-do-kresla.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Аудит текущих средств аналитики</li><li>Оцифровка текущего пациентопотока</li><li>Оценка методов синхронизации</li><li>Настройка BI аналитики</li><li>Техническое сопровождение</li></ul></details></div></div><div class="duo" id="price128"><div><h3>Разработка сайта</h3><strong>Одностраничный сайт от 120 000 ₽</strong><strong>Уникальный сайт от 350 000 ₽</strong><a class="inline" href="razrabotka-meditsinskih-saytov-pod-klyuch.html">Подробнее об услуге →</a></div><div><details><summary>Что входит в стоимость</summary><ul><li>Анализ конкурентов</li><li>Составление структуры</li><li>Создание динамических прототипов</li><li>Проработка UX-логики</li><li>Разработка дизайн-проекта</li><li>Верстка и адаптация</li><li>Установка на CMS</li><li>Разработка функционала</li><li>Наполнение контентом заказчика</li><li>Регистрация домена</li><li>Публикация на хостинге</li></ul></details></div></div></section>
+<div class="catalog"><div class="wrap">
+<div class="price-top"><h1>Цены <em>на услуги</em></h1><button class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить бюджет <span aria-hidden="true">↗</span></button></div>
+<div class="controls"><div role="group" aria-label="Направление"><button data-filter="0" aria-pressed="true">Все услуги</button><button data-filter="1" aria-pressed="false">Аудит и аналитика</button><button data-filter="2" aria-pressed="false">Сайты и SEO</button><button data-filter="3" aria-pressed="false">Реклама</button></div><button id="expand">Показать состав всех услуг</button></div>
+<div class="rates">
+<div class="cols labels" aria-hidden="true"><span>Услуга</span><span>Стоимость</span><span>Условия</span><span>Состав</span></div>
+<details class="rate" id="price25" data-group="1">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v8M6 4v16h6M9 8h6M9 12h2 M20 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 20l3 3"/></svg><span>Аудит маркетинга<span class="note">Каналы, сайт и расходы клиники</span></span></span>
+<span class="amount">от 50 000 ₽<span class="note">в месяц</span></span>
+<span class="terms">Отчёт и рекомендации<span class="note">по итогам проверки</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Изучаем</h3><ul><li>Позиционирование</li><li>Каналы продвижения</li><li>Бизнес-процессы</li><li>Отстройка от конкурентов</li></ul></div><div><h3>Проверяем</h3><ul><li>Домены</li><li>Работа хостинга</li><li>Регистрация в справочниках</li><li>Принадлежность почт аккаунтам</li></ul></div><div><h3>Анализируем</h3><ul><li>Состояние сайта</li><li>Правильность архитектуры</li><li>Оптимизация под поисковики</li><li>Настройка рекламы</li><li>Качество входящего трафика</li><li>Долю рекламных расходов</li></ul></div><div><h3>Результат</h3><ul><li>Актуальная таблица паролей</li><li>Описание уязвимых мест</li><li>Рекомендации</li></ul></div></div>
+<a href="audit-marketinga-kliniki.html">Подробнее об услуге «Аудит маркетинга» →</a></div></details>
+<details class="rate" id="price62" data-group="2">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18l7-7 4 4 8-10M14 5h7v7M3 22h18"/></svg><span>SEO-продвижение<span class="note">Семантика, контент и позиции</span></span></span>
+<span class="amount">от 150 000 ₽<span class="note">в месяц для регионов</span></span>
+<span class="terms">Москва и Санкт-Петербург<span class="note">по согласованию</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Составление семантики</li><li>Кластеризация ядра</li><li>Актуализация структуры сайта</li><li>Внутренняя оптимизация</li><li>Формирование релевантного контента</li><li>Мониторинг позиций</li><li>Технические доработки</li><li>Ведение Я.Метрика, Я.Вебмастер</li></ul></div></div>
+<a href="seo-prodvizhenie.html">Подробнее об услуге «SEO-продвижение» →</a></div></details>
+<details class="rate" id="price75" data-group="2">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6q0-2 2-2h16q2 0 2 2v7M2 6v12q0 2 2 2h7M2 9h20M14 18h8M18 14v8"/></svg><span>Сайт + SEO<span class="note">Сайт на шаблоне и продвижение</span></span></span>
+<span class="amount">от 170 000 ₽<span class="note">в месяц для регионов</span></span>
+<span class="terms">Москва и Санкт-Петербург<span class="note">по согласованию</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Разработка сайта на шаблоне</li><li>Составление семантики</li><li>Кластеризация ядра</li><li>Внутренняя оптимизация</li><li>Формирование релевантного контента</li><li>Мониторинг позиций</li><li>Технические доработки</li><li>Ведение Я.Метрика, Я.Вебмастер</li></ul></div></div>
+<a href="razrabotka-meditsinskih-saytov-pod-klyuch.html">Подробнее об услуге «Сайт + SEO» →</a></div></details>
+<details class="rate" id="price88" data-group="3">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 8-7 2 6 6-3 3-6-7-2 6z"/></svg><span>Контекстная реклама<span class="note">Медиаплан, настройка и ведение</span></span></span>
+<span class="amount">от 75 000 ₽<span class="note">в месяц за ведение</span></span>
+<span class="terms">от 150 000 ₽ в месяц<span class="note">рекламный бюджет</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Разработка концепции продвижения</li><li>Медиапланирование</li><li>Сегментация аудитории</li><li>Настройка кампании</li><li>Создание креативов</li><li>Подключение коллтрекинга</li><li>Тестирование кампании</li><li>Масштабирование лучших результатов</li><li>Отслеживание ключевых метрик</li><li>Корректировка кампании</li></ul></div></div>
+<a href="kontekstnaya-reklama.html">Подробнее об услуге «Контекстная реклама» →</a></div></details>
+<details class="rate" id="price103" data-group="3">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10M12 7a5 5 0 1 0 5 5M12 12l9-9M21 3h-4M21 3v4"/></svg><span>Таргетированная реклама<span class="note">Аудитории, креативы и тесты</span></span></span>
+<span class="amount">от 55 000 ₽<span class="note">в месяц за ведение</span></span>
+<span class="terms">от 70 000 ₽ в месяц<span class="note">рекламный бюджет</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Разработка концепции продвижения</li><li>Медиапланирование</li><li>Сегментация аудитории</li><li>Настройка кампании</li><li>Создание креативов</li><li>Подключение коллтрекинга</li><li>Тестирование кампании</li><li>Масштабирование лучших результатов</li><li>Отслеживание ключевых метрик</li><li>Корректировка кампании</li></ul></div></div>
+<a href="targetirovannaya-reklama.html">Подробнее об услуге «Таргетированная реклама» →</a></div></details>
+<details class="rate" id="price118" data-group="1">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h19M8 16v-5M14 16V4M20 16V8"/></svg><span>Сквозная аналитика<span class="note">Учёт обращений и визитов</span></span></span>
+<span class="amount">155 000 ₽<span class="note">за настройку</span></span>
+<span class="terms">25 000 ₽ в месяц<span class="note">сопровождение</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Аудит текущих средств аналитики</li><li>Оцифровка текущего пациентопотока</li><li>Оценка методов синхронизации</li><li>Настройка BI аналитики</li><li>Техническое сопровождение</li></ul></div></div>
+<a href="skvoznaya-analitika-ot-lida-do-kresla.html">Подробнее об услуге «Сквозная аналитика» →</a></div></details>
+<details class="rate" id="price128" data-group="2">
+<summary class="cols"><span class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v15H2zM2 10h20M9 10v10M5 7.5h1"/></svg><span>Разработка сайта<span class="note">От прототипа до запуска</span></span></span>
+<span class="amount">от 120 000 ₽<span class="note">одностраничный сайт</span></span>
+<span class="terms">от 350 000 ₽<span class="note">уникальный сайт</span></span></summary>
+<div class="scope"><div class="work"><div><h3>Что входит в стоимость</h3><ul><li>Анализ конкурентов</li><li>Составление структуры</li><li>Создание динамических прототипов</li><li>Проработка UX-логики</li><li>Разработка дизайн-проекта</li><li>Верстка и адаптация</li><li>Установка на CMS</li><li>Разработка функционала</li><li>Наполнение контентом заказчика</li><li>Регистрация домена</li><li>Публикация на хостинге</li></ul></div></div>
+<a href="razrabotka-meditsinskih-saytov-pod-klyuch.html">Подробнее об услуге «Разработка сайта» →</a></div></details>
+</div></div></div>
+<script>
+{
+const filters=[...document.querySelectorAll('[data-filter]')],rates=[...document.querySelectorAll('.rate')],expand=document.querySelector('#expand');
+const visibleRates=()=>rates.filter(item=>!item.hidden);
+function label(){expand.textContent=visibleRates().every(item=>item.open)?'Свернуть всё':'Показать состав всех услуг'}
+function selectRate(key){
+ filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===key)));
+ rates.forEach(item=>item.hidden=key!=='0'&&item.dataset.group!==key);
+ label();
+}
+filters.forEach(btn=>btn.onclick=()=>selectRate(btn.dataset.filter));
+rates.forEach(item=>item.ontoggle=label);
+expand.onclick=()=>{
+ const items=visibleRates(),open=items.some(item=>!item.open);
+ items.forEach(item=>item.open=open);label();
+};
+function reveal(){
+ const target=rates.find(item=>'#'+item.id===location.hash);
+ if(target){selectRate('0');target.open=true;target.scrollIntoView({block:'start'})}
+}
+window.addEventListener('hashchange',reveal);reveal();
+}
+</script>
 <section class="tint" id="contact"><div class="wrap duo contact"><div><small>Оставьте заявку</small><h2>Остались вопросы?</h2><p>Наши специалисты свяжутся с вами и ответят на все интересующие вас вопросы</p></div><div><button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Написать Сергею <span aria-hidden="true">↗</span></button><br><a href="tel:+79068910749">+7 (906) 891-07-49</a> <a href="mailto:info@zaykov.pro">info@zaykov.pro</a></div></div></section></main><footer class="dark"><div class="wrap"><div><small>Реквизиты</small><p>ИП Зайков Сергей Владимирович; ИНН-744717172566; ОГРНИП-315744700000592.</p>
 <p>Адрес: Россия, Москва, Большой Саввинский пер., 12, стр. 8, 3 этаж</p><a href="tel:+79068910749">Телефон: +7 (906) 891-07-49</a><a href="mailto:dand@alkon.pro">Email: dand@alkon.pro</a><small>Время работы</small><p>Пн – Сб 10:00 – 20:00</p>
 <p>Вс выходной</p></div>
