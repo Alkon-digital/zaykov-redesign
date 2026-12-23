@@ -189,10 +189,24 @@ button{font-family:inherit;border:0;cursor:pointer}
  .bento .rings i:nth-child(3){width:170px;height:170px;opacity:.2}
  .bento .flow .p{opacity:.16}
 }
+header .wrap{position:relative;z-index:8}
+header nav{gap:clamp(14px,1.65vw,27px);font-size:15px;white-space:nowrap}
+header nav a[aria-current]{color:var(--blue)}
+header .menu-button{display:none}
+@media(max-width:1130px){
+ header .menu-button{display:block;color:var(--blue);font:600 14px Arial;background:white;padding:11px 15px;border-radius:22px}
+ header .tel{margin-left:auto}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 12px 30px #10245222;border-radius:0 0 18px 18px;padding:12px}
+ header nav.open{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+ header nav a{padding:12px}
+}
+@media(max-width:520px){header .wrap{gap:6px}header img{width:98px}header .tel{font-size:12px}header .menu-button{padding:10px;font-size:13px}}
+@media(max-width:365px){header .tel{display:none}}
+
 </style></head>
-<body><header><div class="wrap"><img src="assets/logo.svg" alt="ЗайковПро">
-<nav><a href="#path">Подход</a><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
-<a class="tel" href="tel:+79068910749">+7 (906) 891-07-49</a></div></header>
+<body><header><div class="wrap"><a href="concept-4-expert-pro.html"><img src="assets/logo.svg" alt="ЗайковПро — главная"></a>
+<nav id="site-nav" aria-label="Основное меню"><a href="about.html">Обо мне</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="prays.html">Цены</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="contacts.html">Контакты</a></nav>
+<a class="tel" href="tel:+79068910749">+7 (906) 891-07-49</a><button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Меню</button></div></header>
 <main><section class="hero"><div class="wrap">
 <div class="copy"><small>Сергей Зайков</small>
 <h1>Медицинский<br>маркетинг<br><em>для клиник</em></h1>
@@ -208,7 +222,7 @@ button{font-family:inherit;border:0;cursor:pointer}
 <details><summary>04　Начало лечения</summary><p>Связываю источник обращения с оплаченным лечением. Так видно, какие каналы окупаются и куда стоит направить бюджет.</p></details></div></section>
 <section class="tint" id="services"><div class="wrap"><small>Услуги и цены</small><h2>С чего начать</h2>
     <div class="bento">
-      <a class="tile t-audit rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+      <a class="tile t-audit rv-up" href="audit-marketinga-kliniki.html">
         <h3>Аудит маркетинга</h3><p>Находим, где клиника теряет деньги: от доступов к доменам до качества трафика.</p>
         <div class="viz"><ul class="check" id="check"><li><i>✓</i>Позиционирование</li><li><i>✓</i>Каналы и трафик</li><li><i>!</i>Доступы и домены</li><li><i>✓</i>Сайт и SEO</li></ul></div>
         <div class="foot"><b>от 50 000 ₽</b><span class="arrow">→</span></div></a>
@@ -224,15 +238,15 @@ button{font-family:inherit;border:0;cursor:pointer}
         <h3>Продвижение в нейросетях</h3><p>Чтобы Алиса и ChatGPT рекомендовали вашу клинику.</p>
         <div class="viz"><div class="bub"><span class="q">Где поставить импланты?</span><span class="a"><span class="dots"><i></i><i></i><i></i></span></span></div></div>
         <div class="foot"><b>новое</b><span class="arrow">→</span></div></a>
-      <a class="tile t-ppc rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+      <a class="tile t-ppc rv-up" href="kontekstnaya-reklama.html">
         <h3>Контекстная реклама</h3><p>Медиаплан с ценой пациента.</p>
         <div class="viz"><div class="bars"><i style="height:40%"></i><i style="height:65%;animation-delay:-.4s"></i><i style="height:50%;animation-delay:-.9s"></i><i style="height:85%;animation-delay:-1.3s"></i><i style="height:70%;animation-delay:-.2s"></i><i style="height:100%;animation-delay:-1.7s"></i></div></div>
         <div class="foot"><b>от 75 000 ₽/мес</b><span class="arrow">→</span></div></a>
-      <a class="tile t-smm rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+      <a class="tile t-smm rv-up" href="targetirovannaya-reklama.html">
         <h3>Таргетированная реклама</h3><p>ВКонтакте и Telegram с юнит-экономикой.</p>
         <div class="viz"><div class="rings"><i></i><i></i><i></i><b>25–45 лет · 3 км</b></div></div>
         <div class="foot"><b>от 55 000 ₽/мес</b><span class="arrow">→</span></div></a>
-      <a class="tile t-bi rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+      <a class="tile t-bi rv-up" href="skvoznaya-analitika-ot-lida-do-kresla.html">
         <h3>Сквозная аналитика</h3><p>Связываем рекламу, коллтрекинг и МИС: видно, какой канал привёл пациента в кресло и сколько он принёс.</p>
         <div class="viz"><svg class="flow" viewBox="0 0 560 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <text x="0" y="22">Яндекс Директ</text><text x="0" y="62">SEO</text><text x="0" y="102">Карты</text><text x="0" y="142">ВКонтакте</text>
@@ -243,7 +257,7 @@ button{font-family:inherit;border:0;cursor:pointer}
           <circle cx="462" cy="75" r="12" fill="#4F87FB"/><text class="end" x="482" y="72">Пациент</text><text class="end" x="482" y="90">в кресле</text>
         </svg></div>
         <div class="foot"><b>настройка 155 000 ₽</b><span class="arrow">→</span></div></a>
-      <a class="tile t-web rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+      <a class="tile t-web rv-up" href="razrabotka-meditsinskih-saytov-pod-klyuch.html">
         <div style="flex:1;min-width:0"><h3 style="font-size:clamp(26px,3vw,38px)">Разработка сайта клиники</h3><p style="margin-top:10px">Прототип, дизайн, вёрстка и SEO-структура с первого дня. Сайт, который продаёт консультацию за 5 секунд.</p><div class="foot" style="padding-top:26px;justify-content:flex-start;gap:20px"><b>от 120 000 ₽</b><span class="arrow" style="background:rgba(255,255,255,.2)">→</span></div></div>
         <div class="skel" aria-hidden="true"><i style="width:40%"></i><i style="width:85%;height:22px"></i><i style="width:60%"></i><div class="row"><i></i><i></i><i></i></div><i style="width:30%;height:34px;border-radius:10px"></i></div></a>
     </div>
@@ -360,5 +374,12 @@ dialog.addEventListener('close',()=>{chosenService=''});
   const o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target === check ? runCheck() : runSerp(); o.unobserve(e.target); }), { threshold: .5 });
   o.observe(check); o.observe(serp);
 })();
+}
+{
+ const toggle=document.querySelector('.menu-button'),nav=document.querySelector('header nav');
+ const showMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))};
+ toggle.onclick=()=>showMenu(!nav.classList.contains('open'));
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))showMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){showMenu(false);toggle.focus()}});
 }
 </script></body></html>
