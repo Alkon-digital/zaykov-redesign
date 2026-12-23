@@ -49,11 +49,6 @@ html{scroll-padding-top:78px}
 .bread a:hover,footer a:hover{text-decoration:underline}
 h1{font-size:min(4.95vw,73px);line-height:1.04}
 .lead{margin-top:24px;font-size:clamp(18px,1.55vw,24px);max-width:23em;letter-spacing:-.025em}
-.hero figure{position:relative;margin:0;isolation:isolate}
-.hero figure:before{content:'';position:absolute;inset:4% -4% -3% 6%;background:var(--blue);border-radius:50% 50% 20px 20px;z-index:-1}
-.hero img{display:block;width:100%;aspect-ratio: .94;object-fit:cover;object-position:72% center;border-radius:50% 50% 20px 20px}
-figcaption{position:absolute;bottom:9%;left:-10%;display:flex;gap:14px;align-items:center;background:white;border-radius:40px;padding:14px 22px;box-shadow:0 8px 36px #152b6422;font-size:clamp(14px,1.18vw,17px)}
-figcaption svg{width:21px;color:var(--blue)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);padding:36px 0}
 .stats div{padding-left:3vw;border-left:1px solid var(--line)}
 .stats div:first-child{padding:0;border:0}
@@ -102,15 +97,13 @@ footer a+small{margin-top:30px}
 #callback input[type=checkbox]{width:18px;flex-shrink:0;accent-color:var(--blue)}
 #callback .consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400}
 @media(min-width:1000px){.hero .wrap{padding-block:min(4vw,65px) min(5vw,80px)}}
-@media(max-width:980px){header nav{display:none}.wrap{width:91%}.stats{font-size:14px}.duo,.cols,.bio{gap:4%;grid-template-columns:41% 55%}th,td{padding:16px}.steps{gap:20px}.hero .wrap{padding:36px 0 48px}.hero img{aspect-ratio:.8}}
+@media(max-width:980px){header nav{display:none}.wrap{width:91%}.stats{font-size:14px}.duo,.cols,.bio{gap:4%;grid-template-columns:41% 55%}th,td{padding:16px}.steps{gap:20px}.hero .wrap{padding:36px 0 48px}}
 @media(min-width:761px) and (max-width:980px){h2{font-size:3.85vw}}
 @media(max-width:760px){
 body{font-size:16px}.wrap{width:89%}header .wrap{height:66px;font-size:13px;gap:8px}header img{width:118px}
 .hero .wrap,.duo,.cols,.bio,.steps,footer .wrap{display:flex;flex-direction:column;align-items:stretch;gap:26px}
 .hero .wrap{padding:24px 0 40px}.bread{font-size:13px}.bread span{padding:0 6px}
 h1{font-size:9.45vw}.lead{margin-top:16px}.btn{padding:15px 20px;gap:18px;margin-top:22px;font-size:15px}
-.hero figure{width:89%;max-width:410px;align-self:center}.hero img{aspect-ratio:1.16}
-figcaption{left:-6%;padding:10px 15px;gap:8px;font-size:13px}
 .stats{grid-template-columns:1fr 1fr;gap:22px 0;padding:28px 0}
 .stats div:nth-child(odd){padding:0;border:0}.stats b{font-size:36px}.stats div{padding-left:5vw}
 .toc nav{font-size:14px;width:100%;padding:0 5.5%}.toc a{padding:13px 0}
@@ -123,33 +116,38 @@ tr{padding:18px}td{padding:4px 0}td:first-child,td:nth-child(2){width:auto;font-
 .factors{margin-top:32px}.brief{padding:20px}details p{padding-right:4px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-/* Поисковая строка на первом экране */
-figcaption{width:min(108%,22em);padding:9px 10px 9px 18px;gap:10px;white-space:nowrap}
-.search-symbol{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ice)}
-.search-symbol svg{width:18px}
-.search-query{flex:1}
-.search-pause{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:transparent;color:var(--blue);padding:0}
+/* Иллюстрация поисковой выдачи */
+.rank-demo{position:relative;margin:0;container-type:inline-size;isolation:isolate;width:100%;max-width:510px;align-self:center}
+.results-pane{background:white;border-radius:6cqw;padding:4cqw;box-shadow:0 12px 42px #122e7a19;position:relative;z-index:1;transform:translateX(-4%)}
+.query-line,.listing>div,.rank-title,.rank-readout{display:flex;align-items:center}
+.query-line{border:1px solid #d6e0f6;border-radius:40px;padding:1cqw 1cqw 1cqw 3.4cqw;gap:2.4cqw;min-height:11cqw;font-size:clamp(12px,3.55cqw,17px)}
+.query-line svg{width:4.7cqw;color:var(--blue)}
+.query-text{flex:1;white-space:nowrap}
+.typing .query-text:after{content:"";border-right:2px solid var(--blue);margin-left:2px}
+.search-pause{display:grid;place-items:center;flex:none;width:max(32px,8cqw);aspect-ratio:1;border-radius:50%;background:var(--ice);color:var(--blue);padding:0}
 .search-pause[hidden]{display:none}
-.search-pause:is(:hover,:focus-visible){background:var(--ice)}
 .search-pause:before{content:"";width:4px;height:12px;border-inline:3px solid}
 .paused .search-pause:before{width:0;height:0;border:7px solid transparent;border-left:10px solid;margin-right:-10px}
-.typing .search-query:after{content:"";display:inline-block;vertical-align:-.15em;height:1.1em;width:2px;background:var(--blue);margin-left:2px}
-@keyframes search-ring{from{box-shadow:0 0 0 0 #254bda66}to{box-shadow:0 0 0 12px #254bda00}}
-@keyframes search-lens{45%{transform:translate(2px,-2px) scale(1.16)}}
-@keyframes photo-entry{from{opacity:0;transform:translateY(14px) scale(.98)}}
-@keyframes search-entry{from{opacity:0;transform:translateX(-20px)}}
-@media(prefers-reduced-motion:no-preference){
- .hero figure{animation:photo-entry .7s ease-out backwards}
- figcaption{animation:search-entry .55s .28s ease-out backwards}
- .found:not(.paused) .search-symbol{animation:search-ring .8s ease-out}
- .found:not(.paused) svg{animation:search-lens .58s ease-in-out}
-}
-@media(max-width:980px){
- figcaption{padding:7px 6px 7px 10px;gap:6px;font-size:clamp(12px,3.55vw,14px)}
- .search-symbol{width:25px;height:25px}
- .search-symbol svg{width:16px}
-}
-@media(max-width:355px){figcaption{gap:4px;padding-left:7px}}
+.listing{position:relative;height:41cqw;margin-top:3cqw;font:600 clamp(13px,3.8cqw,19px) Arial,sans-serif}
+.listing>div{position:absolute;width:100%;height:13cqw;border-radius:3cqw;gap:2.5cqw;padding:0 3cqw}
+.listing b{width:6cqw;text-align:center;font-size:.88em;font-variant-numeric:tabular-nums}
+.clinic{background:#e8efff;color:var(--blue);z-index:1;box-shadow:inset 0 0 0 1px #bcd0ff}
+.clinic svg,.other:before{width:7.6cqw;height:7.6cqw}
+.clinic span{margin-left:auto;background:#ccf6e8;color:#006847;border-radius:20px;padding:1cqw 2cqw;font-size:.85em}
+.other{color:#8794ad}
+.other:nth-child(2){transform:translateY(14cqw)}
+.other:last-child{transform:translateY(28cqw)}
+.other:before{content:"";order:1;border-radius:50%;background:#e7edf7}
+.other i{order:2;width:38%;height:1.9cqw;border-radius:10px;background:#d8e1f1;position:relative;margin-bottom:3.3cqw}
+.other i:after{content:"";position:absolute;top:3.6cqw;left:0;width:165%;height:1.3cqw;background:#edf1f8;border-radius:8px}
+.other:last-child i{width:32%}
+.plot{margin:-6cqw -3% 0 4%;padding:11cqw 6cqw 4cqw;background:linear-gradient(115deg,#1837bc,#325df0);border-radius:0 0 6cqw 6cqw;color:white;box-shadow:0 20px 36px -18px #2046d768}
+.rank-title{justify-content:space-between;font-size:clamp(13px,3.65cqw,18px)}
+.rank-title span{font-size:.84em;color:#e0e9ff}
+.rank-readout{font-size:10cqw;line-height:1.15;gap:2.4cqw;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-top:1cqw}
+.rank-readout span{font-size:.72em}.rank-readout b{font-weight:500;color:#88ffdb}
+.plot svg{display:block;width:100%;height:21cqw;overflow:visible;margin-top:-3cqw}
+@media(max-width:760px){.hero .rank-demo{width:94%;max-width:420px;margin:6px auto 0}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-actions .btn{margin:0;gap:18px;padding:15px 20px;justify-content:center}
 .hero-actions .audit{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px currentColor}
@@ -167,8 +165,31 @@ figcaption{width:min(108%,22em);padding:9px 10px 9px 18px;gap:10px;white-space:n
 <div class="hero-actions">
 <button type="button" class="btn" aria-haspopup="dialog" aria-controls="callback">Обсудить продвижение <span aria-hidden="true">↗</span></button>
 <button type="button" class="btn audit" aria-haspopup="dialog" aria-controls="callback">Бесплатный аудит <span aria-hidden="true">↗</span></button></div></div>
-<figure><img src="assets/hero3.jpg" alt="Сергей Зайков у стойки регистрации клиники" fetchpriority="high">
-<figcaption><span class="search-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></span><span class="search-query" aria-hidden="true">имплантация зубов цена</span><button hidden class="search-pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"></button></figcaption></figure>
+<figure class="rank-demo" aria-label="Иллюстрация роста сайта клиники в поиске с 24-го места до первого">
+<div class="results-pane">
+<div class="query-line">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<span class="query-text" aria-hidden="true">имплантация зубов цена</span>
+<button hidden class="search-pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"></button>
+</div>
+<div class="listing" aria-hidden="true">
+<div class="clinic"><b>1</b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#254bda"/><path stroke="white" stroke-width="5" d="M8 16h16M16 8v16"/></svg>Ваша клиника<span>↑ 23</span></div>
+<div class="other"><b>2</b><i></i></div>
+<div class="other"><b>3</b><i></i></div>
+</div>
+</div>
+<div class="plot" aria-hidden="true">
+<div class="rank-title">Позиция в поиске <span>Пример</span></div>
+<div class="rank-readout">24 <span>→</span> <b>1</b></div>
+<svg viewBox="0 0 400 106" preserveAspectRatio="none">
+<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6fffd4" stop-opacity=".42"/><stop offset="1" stop-color="#6fffd4" stop-opacity="0"/></linearGradient><clipPath id="progress"><rect width="400" height="106"/></clipPath></defs>
+<path d="M0 10H400M0 50H400M0 90H400" stroke="white" stroke-opacity=".22" stroke-dasharray="3 5"/>
+<g clip-path="url(#progress)">
+<path class="area" fill="url(#wash)"/>
+<path class="trend" d="M0 90 L34 82 L61 85 L98 67 L137 74 L164 61 L198 58 L230 38 L252 44 L284 32 L310 35 L351 15 L373 19 L400 6" fill="none" stroke="#88ffdb" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g class="point" transform="translate(400 6)"><circle r="13" fill="#88ffdb" opacity=".28"/><circle r="6" fill="#88ffdb" stroke="white" stroke-width="3"/></g>
+</svg></div></figure>
 </div></section>
 <div class="wrap stats"><div><b>100+</b> проектов в ТОП-10</div><div><b><i>Более </i>50</b> успешных кейсов</div><div><b><i>Более </i>18</b> лет опыта</div><div><b>150 +</b> довольных клиентов</div></div>
 <div class="toc"><nav class="wrap" aria-label="На странице"><a href="#about">Об услуге</a><a href="#work">Этапы</a><a href="#price">Стоимость</a><a href="#city">Москва и регионы</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav></div>
@@ -274,48 +295,66 @@ document.getElementById('requestCall').onsubmit=e=>{
  fallback.hidden=false;
  location.href='mailto:info@zaykov.pro?subject='+encodeURIComponent(auditRequested?'Бесплатный SEO-аудит':'SEO-продвижение клиники')+'&body='+encodeURIComponent(body);
 };
-// Запросы пациентов. Вне экрана таймер останавливается.
+// Демонстрация роста позиций. Общая шкала времени для выдачи и графика.
 {
- const banner=document.querySelector('.hero figcaption');
- const query=banner.querySelector('.search-query');
- const toggle=banner.querySelector('.search-pause');
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const root=document.querySelector('.rank-demo');
+ const el=sel=>root.querySelector(sel);
+ const query=el('.query-text'), toggle=el('.search-pause'), trend=el('.trend');
  const phrases=[query.textContent,'брекеты рядом','стоматолог на Соколе','чистка зубов в Москве'];
- let index=0, step=0, timer, visible=false, paused=false;
- function advance(){
-   if(step===phrases[index].length){
-     index=(index+1)%phrases.length;
-     step=0;
+ const cards=[...root.querySelectorAll('.listing>div')];
+ const nums=cards.map(card=>card.querySelector('b'));
+ const badge=el('.clinic span'), rank=el('.rank-readout b'), point=el('.point'), clip=el('#progress rect');
+ const length=trend.getTotalLength();
+ el('.area').setAttribute('d',trend.getAttribute('d')+' V106 H0 Z');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const ease=x=>x*x*(3-2*x);
+ let visible=false, paused=false, frame, last=0, elapsed=0;
+ function draw(ms){
+   const t=ms%9000, phrase=phrases[Math.floor(ms/9000)%phrases.length];
+   const count=Math.min(phrase.length,1+Math.floor(t/52));
+   const text=phrase.slice(0,count);
+   if(query.textContent!==text)query.textContent=text;
+   root.classList.toggle('typing',count<phrase.length);
+   const p=clamp((t-1300)/5200);
+   const a=ease(clamp((t-3800)/620)), b=ease(clamp((t-5680)/620));
+   const pos=t<3800?24-Math.floor(21*clamp((t-1300)/2380)):t<4110?3:t<5990?2:1;
+   const places=pos>2?[pos,pos-2,pos-1]:pos===2?[2,1,3]:[1,2,3];
+   const slots=[2-a-b,b,1+a];
+   cards.forEach((card,i)=>{
+     card.style.transform='translateY('+slots[i]*14+'cqw)';
+     if(nums[i].textContent!==String(places[i]))nums[i].textContent=places[i];
+   });
+   if(rank.textContent!==String(pos)){
+     rank.textContent=pos;
+     badge.textContent=pos===24?'Старт':'↑ '+(24-pos);
    }
-   query.textContent=phrases[index].slice(0,++step);
-   const done=step===phrases[index].length;
-   banner.classList.toggle('typing',!done);
-   banner.classList.toggle('found',done);
-   timer=setTimeout(advance,done?2900:78);
+   const pt=trend.getPointAtLength(length*p);
+   clip.setAttribute('width',pt.x);
+   point.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
  }
- function syncSearch(){
-   clearTimeout(timer);
+ function tick(now){
+   if(last)elapsed+=Math.min(now-last,100);
+   last=now;
+   draw(elapsed);
+   frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+   cancelAnimationFrame(frame);
+   last=0;
    toggle.hidden=motion.matches;
-   if(motion.matches || paused){
-     query.textContent=phrases[index];
-     step=phrases[index].length;
-     banner.classList.remove('typing','found');
-   }else if(visible && !document.hidden){
-     timer=setTimeout(advance,step===0?870:step===phrases[index].length?1100:78);
-   }
+   if(motion.matches){draw(7200);return}
+   if(visible && !paused && !document.hidden)frame=requestAnimationFrame(tick);
  }
  toggle.addEventListener('click',()=>{
    paused=!paused;
-   banner.classList.toggle('paused',paused);
+   root.classList.toggle('paused',paused);
    toggle.title=paused?'Продолжить анимацию':'Остановить анимацию';
    toggle.setAttribute('aria-label',toggle.title);
-   syncSearch();
+   sync();
  });
- motion.addEventListener('change',syncSearch);
- document.addEventListener('visibilitychange',syncSearch);
- new IntersectionObserver(([entry])=>{
-   visible=entry.isIntersecting;
-   syncSearch();
- }).observe(banner);
+ motion.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root);
 }
 </script></body></html>
