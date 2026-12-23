@@ -4,6 +4,9 @@
 <title>Сергей Зайков — медицинский маркетинг для стоматологий и клиник</title>
 <meta name="description" content="Как привлечь первичных пациентов и измерить отдачу от рекламы клиники. Сергей Зайков — аудит, продвижение, сквозная аналитика и бесплатный разбор.">
 <meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#101c40;--blue:#254bda;--ice:#edf2fa;--line:#cbd4e4}
@@ -88,6 +91,104 @@ button{font-family:inherit;border:0;cursor:pointer}
 #callback .btn{width:100%;margin-top:20px;justify-content:center;gap:12px}
 #callback p{font-size:14px;color:#465577;margin-top:16px}
 #callback a{color:var(--blue);text-decoration:underline}
+#services{background:#F1F6FB}
+#services .wrap{width:100%;max-width:1320px;padding-inline:clamp(16px,4vw,48px)}
+.bento{
+  --bg:#F1F6FB;          /* фирменный светлый */
+  --card:#FFFFFF;
+  --indigo:#19044F;      /* фирменный */
+  --blue:#4F87FB;        /* фирменный */
+  --blue-2:#DCE7FE;
+  --text:#19044F;
+  --muted:#5E6B85;
+  --line:#DCE3EE;
+  --ok:#1FB57A;
+  --sans:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gut:clamp(16px,4vw,48px);
+  --r:24px;
+  color-scheme:light;
+  font:400 17px/1.6 var(--sans);color:var(--text);-webkit-font-smoothing:antialiased
+}
+.bento h3{font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(300px,auto);gap:16px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;min-width:0}
+.tile:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(25,4,79,.3)}
+.tile h3{font-size:24px;line-height:1.15;margin-bottom:8px}
+.tile p{margin:0;color:var(--muted);font-size:15px;max-width:380px}
+.tile .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.tile .foot b{font-family:var(--mono);font-weight:600;font-size:13px}
+.tile .arrow{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--bg);transition:background .3s,color .3s}
+.tile:hover .arrow{background:var(--blue);color:#fff}
+.viz{margin:22px 0 4px;flex:1;min-height:120px;position:relative}
+.t-audit{grid-column:span 4}.t-seo{grid-column:span 5}.t-ai{grid-column:span 3;background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.t-ai p{color:#C3BFE3}.t-ai .arrow{background:rgba(255,255,255,.1)}
+.t-ppc{grid-column:span 3}.t-smm{grid-column:span 3}.t-bi{grid-column:span 6}
+.t-web{grid-column:span 12;flex-direction:row;gap:40px;align-items:center;background:linear-gradient(120deg,var(--blue),#3A6FE0);color:#fff;border:0;min-height:0}
+.t-web p{color:rgba(255,255,255,.85)}
+@media (max-width:1100px){.t-audit,.t-seo{grid-column:span 6}.t-ai,.t-ppc,.t-smm{grid-column:span 4}.t-bi{grid-column:span 12}}
+@media (max-width:700px){.bento{grid-template-columns:1fr}.bento>*{grid-column:auto!important}.t-web{flex-direction:column;align-items:flex-start}}
+/* viz: audit checklist */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.check li{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.check li i{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;font-style:normal;font-size:11px;color:#fff;transition:all .3s}
+.check li.on i{background:var(--ok);border-color:var(--ok)}
+.check li.warn i{background:#F2A93B;border-color:#F2A93B}
+/* viz: seo positions */
+.serp{display:grid;gap:8px}
+.serp .row{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;font-size:14px;padding:9px 12px;border-radius:10px;background:var(--bg)}
+.serp .pos{font:600 14px/1 var(--mono);text-align:right;color:var(--muted)}
+.serp .pos.top{color:var(--ok)}
+.serp .pos::before{content:"#"}
+/* viz: ai bubbles */
+.bub{display:grid;gap:8px}
+.bub span{display:block;padding:9px 13px;border-radius:14px;font-size:13px;max-width:92%;line-height:1.4}
+.bub .q{background:var(--blue);justify-self:end;border-bottom-right-radius:4px}
+.bub .a{background:rgba(255,255,255,.1);border-bottom-left-radius:4px}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#fff;animation:dt 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
+/* viz: ppc bars */
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--blue-2);transform-origin:bottom;animation:grow 2.6s ease-in-out infinite alternate}
+.bars i:nth-child(odd){background:var(--blue)}
+@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* viz: smm rings */
+.rings{position:relative;height:130px;display:grid;place-items:center}
+.rings i{position:absolute;border-radius:50%;border:1.5px solid var(--blue);animation:ring 3s linear infinite;opacity:0}
+.rings i:nth-child(2){animation-delay:1s}.rings i:nth-child(3){animation-delay:2s}
+.rings b{position:relative;z-index:1;background:var(--indigo);color:#fff;font:600 12px/1 var(--mono);padding:9px 12px;border-radius:100px}
+@keyframes ring{from{width:30px;height:30px;opacity:1}to{width:220px;height:220px;opacity:0}}
+/* viz: bi flow */
+.flow{width:100%;height:150px}
+.flow .p{fill:none;stroke-width:10;stroke-linecap:round;opacity:.16}
+.flow .d{fill:none;stroke-width:2.2;stroke-dasharray:6 14;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.flow text{font:500 12px var(--sans);fill:var(--muted)}
+.flow .end{font:700 13px var(--sans);fill:var(--indigo)}
+/* viz: web skeleton */
+.skel{flex:1;max-width:520px;width:100%;background:rgba(255,255,255,.14);border-radius:18px;padding:16px;display:grid;gap:10px;border:1px solid rgba(255,255,255,.25)}
+.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.6),rgba(255,255,255,.25));background-size:200% 100%;animation:sh 1.8s linear infinite}
+.skel .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.skel .row i{height:58px;border-radius:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.bub .dots{display:inline-flex;padding:0;vertical-align:middle}
+.bento .tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bento .rv-up{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s,box-shadow .4s}
+.bento.js .rv-up:not(.in){transform:translateY(40px);opacity:.25}
+.bento .in{transition-delay:0ms}
+@media(max-width:1200px){.tile{padding:21px}.tile h3{font-size:22px}}
+@media(max-width:840px){.tile{padding:17px}.tile h3{font-size:20px}.tile .foot b{font-size:12px}.serp .row{grid-template-columns:1fr 32px}.tile .foot{gap:5px}}
+@media(max-width:700px){.tile{padding:22px}.tile h3{font-size:23px}.flow{height:auto}.t-bi .viz{min-height:0}.skel{flex:auto}}
+@media(max-width:380px){.tile{padding:16px}.check li{padding:7px}.tile h3{font-size:21px}.serp .row{padding:8px}.bento .tile .foot{gap:8px!important}.t-web .arrow{flex:none}}
+@media(prefers-reduced-motion:reduce){
+ .bento *{animation:none!important;transition:none!important}
+ .bento.js .rv-up:not(.in){opacity:1;transform:none}
+ .bento .rings i{width:70px;height:70px;opacity:.7}
+ .bento .rings i:nth-child(2){width:120px;height:120px;opacity:.4}
+ .bento .rings i:nth-child(3){width:170px;height:170px;opacity:.2}
+ .bento .flow .p{opacity:.16}
+}
 </style></head>
 <body><header><div class="wrap"><img src="assets/logo.svg" alt="ЗайковПро">
 <nav><a href="#path">Подход</a><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
@@ -105,13 +206,49 @@ button{font-family:inherit;border:0;cursor:pointer}
 <details><summary>02　Звонок и запись</summary><p>Сравниваю число обращений с записями. Вместе с администратором разбираем пропущенные звонки и причины отказов.</p></details>
 <details><summary>03　Первичный приём</summary><p>Сверяю записи с визитами и загрузкой врачей. Если пациенты часто отменяют приём, проверяем сроки ожидания и напоминания.</p></details>
 <details><summary>04　Начало лечения</summary><p>Связываю источник обращения с оплаченным лечением. Так видно, какие каналы окупаются и куда стоит направить бюджет.</p></details></div></section>
-<section class="tint" id="services"><div class="wrap split"><div><small>Услуги и цены</small><h2>С чего начать</h2></div><div>
-<details><summary>Аудит маркетинга<span>от 50 000 ₽</span></summary><p>Проверим рекламные каналы, сайт и доступы. Вы получите список проблем и порядок их решения.</p></details>
-<details><summary>SEO-продвижение<span>от 150 000 ₽/мес.</span></summary><p>Соберём запросы по услугам и врачам, доработаем страницы клиники и настроим отслеживание записей.<br><a class="btn" href="seo-prodvizhenie.html">Подробнее об SEO <span aria-hidden="true">→</span></a></p></details>
-<details><summary>Контекст и таргет<span>от 55 000 ₽/мес.</span></summary><p>Подготовим медиаплан и подключим отслеживание звонков. Рекламный бюджет оплачивается отдельно.</p></details>
-<details><summary>Сквозная аналитика<span>155 000 ₽</span></summary><p>Свяжем рекламу, телефонию и медицинскую информационную систему. Сопровождение — от 25 000 ₽ в месяц.</p></details>
-<details><summary>Сайт клиники<span>от 120 000 ₽</span></summary><p>Спроектируем путь от выбора врача до записи, разработаем дизайн и подготовим сайт к поисковому продвижению.</p></details>
-<details><summary>Видимость в ИИ<span>после аудита</span></summary><p>Проверим упоминания клиники в ответах ИИ и улучшим описания услуг, карточки и экспертные материалы.</p></details></div></div></section>
+<section class="tint" id="services"><div class="wrap"><small>Услуги и цены</small><h2>С чего начать</h2>
+    <div class="bento">
+      <a class="tile t-audit rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <h3>Аудит маркетинга</h3><p>Находим, где клиника теряет деньги: от доступов к доменам до качества трафика.</p>
+        <div class="viz"><ul class="check" id="check"><li><i>✓</i>Позиционирование</li><li><i>✓</i>Каналы и трафик</li><li><i>!</i>Доступы и домены</li><li><i>✓</i>Сайт и SEO</li></ul></div>
+        <div class="foot"><b>от 50 000 ₽</b><span class="arrow">→</span></div></a>
+      <a class="tile t-seo rv-up" href="seo-prodvizhenie.html">
+        <h3>SEO-продвижение</h3><p>Семантика по услугам и врачам, структура сайта, контент, техника.</p>
+        <div class="viz"><div class="serp" id="serp">
+          <div class="row"><span>имплантация зубов под ключ</span><span class="pos" data-from="34" data-to="3">34</span></div>
+          <div class="row"><span>стоматология рядом</span><span class="pos" data-from="21" data-to="2">21</span></div>
+          <div class="row"><span>брекеты цена</span><span class="pos" data-from="48" data-to="5">48</span></div>
+        </div></div>
+        <div class="foot"><b>от 150 000 ₽/мес</b><span class="arrow">→</span></div></a>
+      <a class="tile t-ai rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <h3>Продвижение в нейросетях</h3><p>Чтобы Алиса и ChatGPT рекомендовали вашу клинику.</p>
+        <div class="viz"><div class="bub"><span class="q">Где поставить импланты?</span><span class="a"><span class="dots"><i></i><i></i><i></i></span></span></div></div>
+        <div class="foot"><b>новое</b><span class="arrow">→</span></div></a>
+      <a class="tile t-ppc rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <h3>Контекстная реклама</h3><p>Медиаплан с ценой пациента.</p>
+        <div class="viz"><div class="bars"><i style="height:40%"></i><i style="height:65%;animation-delay:-.4s"></i><i style="height:50%;animation-delay:-.9s"></i><i style="height:85%;animation-delay:-1.3s"></i><i style="height:70%;animation-delay:-.2s"></i><i style="height:100%;animation-delay:-1.7s"></i></div></div>
+        <div class="foot"><b>от 75 000 ₽/мес</b><span class="arrow">→</span></div></a>
+      <a class="tile t-smm rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <h3>Таргетированная реклама</h3><p>ВКонтакте и Telegram с юнит-экономикой.</p>
+        <div class="viz"><div class="rings"><i></i><i></i><i></i><b>25–45 лет · 3 км</b></div></div>
+        <div class="foot"><b>от 55 000 ₽/мес</b><span class="arrow">→</span></div></a>
+      <a class="tile t-bi rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <h3>Сквозная аналитика</h3><p>Связываем рекламу, коллтрекинг и МИС: видно, какой канал привёл пациента в кресло и сколько он принёс.</p>
+        <div class="viz"><svg class="flow" viewBox="0 0 560 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <text x="0" y="22">Яндекс Директ</text><text x="0" y="62">SEO</text><text x="0" y="102">Карты</text><text x="0" y="142">ВКонтакте</text>
+          <path class="p" stroke="#4F87FB" d="M110 18 C 280 18, 300 75, 450 75"/><path class="d" stroke="#4F87FB" d="M110 18 C 280 18, 300 75, 450 75"/>
+          <path class="p" stroke="#19044F" d="M110 58 C 280 58, 300 75, 450 75"/><path class="d" stroke="#19044F" d="M110 58 C 280 58, 300 75, 450 75" style="animation-delay:-.4s"/>
+          <path class="p" stroke="#4F87FB" d="M110 98 C 280 98, 300 75, 450 75"/><path class="d" stroke="#4F87FB" d="M110 98 C 280 98, 300 75, 450 75" style="animation-delay:-.8s"/>
+          <path class="p" stroke="#19044F" d="M110 138 C 280 138, 300 75, 450 75"/><path class="d" stroke="#19044F" d="M110 138 C 280 138, 300 75, 450 75" style="animation-delay:-1.2s"/>
+          <circle cx="462" cy="75" r="12" fill="#4F87FB"/><text class="end" x="482" y="72">Пациент</text><text class="end" x="482" y="90">в кресле</text>
+        </svg></div>
+        <div class="foot"><b>настройка 155 000 ₽</b><span class="arrow">→</span></div></a>
+      <a class="tile t-web rv-up" href="#contact" aria-haspopup="dialog" aria-controls="callback">
+        <div style="flex:1;min-width:0"><h3 style="font-size:clamp(26px,3vw,38px)">Разработка сайта клиники</h3><p style="margin-top:10px">Прототип, дизайн, вёрстка и SEO-структура с первого дня. Сайт, который продаёт консультацию за 5 секунд.</p><div class="foot" style="padding-top:26px;justify-content:flex-start;gap:20px"><b>от 120 000 ₽</b><span class="arrow" style="background:rgba(255,255,255,.2)">→</span></div></div>
+        <div class="skel" aria-hidden="true"><i style="width:40%"></i><i style="width:85%;height:22px"></i><i style="width:60%"></i><div class="row"><i></i><i></i><i></i></div><i style="width:30%;height:34px;border-radius:10px"></i></div></a>
+    </div>
+  </div>
+</section>
 <section id="cases" class="wrap"><small>Кейсы по отзывам врачей</small><h2>Что изменилось в клиниках</h2><div class="cases">
 <article><h3>Доминанта</h3><p>Команда оценила загрузку кабинетов и врачей. При прежнем бюджете клиника получила больше заявок и внедрила программу лояльности.</p><div><img loading="lazy" src="assets/t-kuznetsov.jpg" alt="">Борис Кузнецов</div></article>
 <article><h3>Леонардо</h3><p>Раньше пациенты приходили преимущественно по рекомендации. После работы над сайтом клиника стала привлекать новых пациентов из поиска.</p><div><img loading="lazy" src="assets/t-narimanyan.jpg" alt="">Георгий Нариманян</div></article>
@@ -180,8 +317,48 @@ document.getElementById('requestCall').onsubmit=e=>{
  if(!/^\+?[\d\s().-]+$/.test(tel)||!/^\d{10,15}$/.test(tel.replace(/\D/g,''))){
   phone.setCustomValidity('Введите номер телефона от 10 до 15 цифр.');phone.reportValidity();return;
  }
- const body='Сергей, здравствуйте! Прошу перезвонить мне для обсуждения клиники.\r\n\r\nФИО: '+name+'\r\nТелефон: '+tel;
+ const body='Сергей, здравствуйте! Прошу перезвонить мне для обсуждения клиники.'+(chosenService?'\r\nУслуга: '+chosenService:'')+'\r\n\r\nФИО: '+name+'\r\nТелефон: '+tel;
  fallback.hidden=false;
  location.href='mailto:info@zaykov.pro?subject='+encodeURIComponent('Обратный звонок')+'&body='+encodeURIComponent(body);
 };
+
+// Карточки услуг из «Пульта клиники»
+let chosenService='';
+document.querySelectorAll('.tile[aria-controls="callback"]').forEach(tile=>{
+ tile.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   chosenService=tile.querySelector('h3').textContent;
+   dialog.showModal();
+ });
+});
+dialog.addEventListener('close',()=>{chosenService=''});
+{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+ if(!reduce){
+   const grid=document.querySelector('.bento');
+   grid.classList.add('js');
+   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+   grid.querySelectorAll('.rv-up').forEach((el,i)=>{
+     el.style.transitionDelay=(i%3)*80+'ms';
+     el.addEventListener('transitionend',e=>{
+       if(e.target===el && e.propertyName==='opacity')el.style.removeProperty('transition-delay');
+     });
+     io.observe(el);
+   });
+ }
+/* ---------- мини-визуализации бенто ---------- */
+(() => {
+  const check = document.getElementById('check'), serp = document.getElementById('serp');
+  const runCheck = () => [...check.children].forEach((li, i) => setTimeout(() => li.classList.add(li.textContent.startsWith('!') ? 'warn' : 'on'), 300 + i * 450));
+  const runSerp = () => serp.querySelectorAll('.pos').forEach(p => {
+    const a = +p.dataset.from, b = +p.dataset.to, t0 = performance.now(), dur = 2200;
+    const f = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); p.textContent = Math.round(a + (b - a) * e); if (k < 1) requestAnimationFrame(f); else p.classList.add('top'); };
+    requestAnimationFrame(f);
+  });
+  if (reduce) { [...check.children].forEach(li => li.classList.add(li.textContent.startsWith('!') ? 'warn' : 'on')); serp.querySelectorAll('.pos').forEach(p => { p.textContent = p.dataset.to; p.classList.add('top'); }); return; }
+  const o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target === check ? runCheck() : runSerp(); o.unobserve(e.target); }), { threshold: .5 });
+  o.observe(check); o.observe(serp);
+})();
+}
 </script></body></html>
