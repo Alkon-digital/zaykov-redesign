@@ -154,10 +154,24 @@ tr{padding:18px}td{padding:4px 0}td:first-child,td:nth-child(2){width:auto;font-
 .hero-actions .audit:hover{background:white}
 @media(min-width:761px) and (max-width:1100px){.hero-actions .btn{font-size:14px;padding:14px 12px;gap:8px}.hero-actions{gap:8px}}
 @media(max-width:900px){.hero-actions{flex-direction:column;max-width:350px;margin-top:22px}}
+header .wrap{position:relative;z-index:8}
+header nav{gap:clamp(14px,1.65vw,27px);font-size:15px;white-space:nowrap}
+header nav a[aria-current]{color:var(--blue)}
+header .menu-button{display:none}
+@media(max-width:1130px){
+ header .menu-button{display:block;color:var(--blue);font:600 14px Arial;background:white;padding:11px 15px;border-radius:22px}
+ header .tel{margin-left:auto}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 12px 30px #10245222;border-radius:0 0 18px 18px;padding:12px}
+ header nav.open{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+ header nav a{padding:12px}
+}
+@media(max-width:520px){header .wrap{gap:6px}header img{width:98px}header .tel{font-size:12px}header .menu-button{padding:10px;font-size:13px}}
+@media(max-width:365px){header .tel{display:none}}
+
 </style></head>
 <body><header><div class="wrap"><a href="concept-4-expert-pro.html"><img src="assets/logo.svg" alt="ЗайковПро — главная"></a>
-<nav aria-label="Основное меню"><a href="concept-4-expert-pro.html#path">Подход</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="#faq">Вопросы</a></nav>
-<a class="tel" href="tel:+79068910749">+7 (906) 891-07-49</a></div></header>
+<nav id="site-nav" aria-label="Основное меню"><a href="about.html">Обо мне</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="prays.html">Цены</a><a href="concept-4-expert-pro.html#cases">Кейсы</a><a href="concept-4-expert-pro.html#calc">Калькулятор</a><a href="contacts.html">Контакты</a></nav>
+<a class="tel" href="tel:+79068910749">+7 (906) 891-07-49</a><button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Меню</button></div></header>
 <main><section class="hero"><div class="wrap">
 <div><div class="bread"><a href="concept-4-expert-pro.html">Главная</a><span>/</span><a href="concept-4-expert-pro.html#services">Услуги</a><span>/</span>SEO-продвижение</div>
 <h1>Продвижение сайтов <br><em>стоматологических</em> клиник</h1>
@@ -240,7 +254,7 @@ tr{padding:18px}td{padding:4px 0}td:first-child,td:nth-child(2){width:auto;font-
 </main><footer class="dark"><div class="wrap"><div><small>Реквизиты</small><p>ИП Зайков Сергей Владимирович; ИНН-744717172566; ОГРНИП-315744700000592.</p>
 <p>Адрес: Россия, Москва, Большой Саввинский пер., 12, стр. 8, 3 этаж</p><a href="tel:+79068910749">Телефон: +7 (906) 891-07-49</a><a href="mailto:dand@alkon.pro">Email: dand@alkon.pro</a><small>Время работы</small><p>Пн – Сб 10:00 – 20:00</p>
 <p>Вс выходной</p></div>
-<div><small>Меню</small><a href="https://zaykov.pro/about/">Обо мне</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="https://zaykov.pro/prays/">Цены</a><a href="https://zaykov.pro/blog/">Публикации</a><a href="https://zaykov.pro/contacts/">Контакты</a><a href="https://zaykov.pro/policy/">Политика конфиденциальности</a></div>
+<div><small>Меню</small><a href="about.html">Обо мне</a><a href="concept-4-expert-pro.html#services">Услуги</a><a href="prays.html">Цены</a><a href="https://zaykov.pro/blog/">Публикации</a><a href="contacts.html">Контакты</a><a href="https://zaykov.pro/policy/">Политика конфиденциальности</a></div>
 <div><small>Прошлые публикации</small><a href="https://companies.rbc.ru/news/sOGCixx0JL/ekonomika-vtoroj-kliniki-kogda-otkryivat-a-kogda-dogruzhat-pervuyu/">Экономика второй клиники. Когда открывать, а когда догружать первую</a>
 <a href="https://companies.rbc.ru/news/UYq2VYvYKg/kak-schitat-okupaemost-reklamyi-esli-tsikl-resheniya-patsienta---polgoda/">Как считать окупаемость рекламы, если цикл решения пациента — полгода</a>
 <a href="https://companies.rbc.ru/news/9ibqbl4g3v/skidka-20---skolko-novyih-patsientov-nuzhno-chtobyi-ee-otbit/">Скидка 20% — сколько новых пациентов нужно, чтобы ее «отбить»</a><a href="https://www.alkon.pro/">Сайт сделал Alkon</a></div></div></footer>
@@ -356,5 +370,12 @@ document.getElementById('requestCall').onsubmit=e=>{
  motion.addEventListener('change',sync);
  document.addEventListener('visibilitychange',sync);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root);
+}
+{
+ const toggle=document.querySelector('.menu-button'),nav=document.querySelector('header nav');
+ const showMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))};
+ toggle.onclick=()=>showMenu(!nav.classList.contains('open'));
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))showMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){showMenu(false);toggle.focus()}});
 }
 </script></body></html>
